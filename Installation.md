@@ -74,7 +74,7 @@ Binaries = z:/network_location/pyblish-suite/python-qt5/PyQt5
 
 # 2/3 - Exposing Pyblish to Maya
 
-In order to make Maya aware of Pyblish, we'll be appending to PATH and PYTHONPATH.
+In order to make Maya aware of Pyblish, we'll be appending to PYTHONPATH.
 
 **Launch the Maya Script Editor and run this**
 
