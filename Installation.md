@@ -1,10 +1,12 @@
-<p align="center">
-[[https://cloud.githubusercontent.com/assets/2152766/6023668/f504a28c-abbd-11e4-82a9-21535f998a37.png|width=250px|frame|align=center]]
-</p>
+[[https://cloud.githubusercontent.com/assets/2152766/6023668/f504a28c-abbd-11e4-82a9-21535f998a37.png|width=130px]]
 
 # Overview
 
-Installing Pyblish is a matter of simply running `pip`.
+Installing Pyblish is a matter of simply running pip.
+
+```bash
+$ pip install pyblish
+```
 
 But in an enterprise environment, there are typically more requirements in play that requires us as maintainers to jump through a few hoops so as to make our lives easier. One of those things is installing libraries on many many computers and for it to operate identically on each one.
 
@@ -16,7 +18,7 @@ This guide will show you what these hoops look like and how you can jump through
 <br>
 <br>
 
-# 1/3 - Installing the libraries
+# Step 1/3 - Installing the libraries
 
 A vanilla `pip install` is best for learning about and testing Pyblish in a closed, personal environment, as it will install it locally into the system-wide repository of Python packages.
 
@@ -35,18 +37,16 @@ Thus it is recommended to pull directly from source so as to reap the benefits o
   ```bash
 $ z:
 $ cd network_location
+$ mkdir pyblish  # Or whichever parent directory you prefer
+$ cd pyblish
+$ git clone https://github.com/pyqt/python-qt5.git
 $ git clone https://github.com/pyblish/pyblish-suite.git
 $ cd pyblish-suite
 $ git submodule init
 $ git submodule update
 ```
 
-We'll also need PyQt5.
-
-```bash
-# This may take a while
-$ git clone https://github.com/pyqt/python-qt5.git
-```
+> Note that `python-qt5` is a ~400mb download.
 
 ### Qt Configuration
 
@@ -62,26 +62,40 @@ $ git clone https://github.com/pyqt/python-qt5.git
 
 ```bash
 [Paths]
-Prefix = z:/network_location/pyblish-suite/python-qt5/PyQt5
-Binaries = z:/network_location/pyblish-suite/python-qt5/PyQt5
+Prefix = z:/network_location/pyblish/python-qt5/PyQt5
+Binaries = z:/network_location/pyblish/python-qt5/PyQt5
 ```
 
 4. Make sure to only use *forward slashes* (/) and no back slashes (\\).
 
+4. Where each path must point to the `PyQt5` subdirectory of where you cloned.
+
 <br>
 <br>
 <br>
 
-# 2/3 - Exposing Pyblish to Maya
+# Step 2/3 - Exposing Pyblish to Maya
 
-In order to make Maya aware of Pyblish, we'll be appending to PYTHONPATH.
+In order to make Maya aware of Pyblish, we have a number of options.
 
-**Launch the Maya Script Editor and run this**
+1. Modify system-wide `PYTHONPATH` prior to launch
+2. Modify local `PYTHONPATH` prior to launch (batch files, bootstrappers, etc.)
+3. Append to `sys.path` from within the application
 
+(1) might not be feasable for you and (2) requires your users to either manually modify `PYTHONPATH` themselves before running Maya, or that they have access to a script that does it for them.
+
+(3) on the other hand works in any environment as it only ever affects one particular running instance of an application.
+
+**Append the repositories to your `sys.path`**
+
+1. Launch the Maya Script Editor
+2. Run this*
+  
 ```python
 import os
 import sys
-base = r"z:\network_location\pyblish"
+
+base = r"z:\network_location\pyblish\pyblish-suite"
 for repo in ("pyblish", "pyblish-maya", "pyblish-endpoint", "pyblish-qml"):
     # Expose libraries to Maya.
     sys.path.insert(0, os.path.join(base, repo))
@@ -94,7 +108,9 @@ for repo in ("pyblish", "pyblish-maya", "pyblish-endpoint", "pyblish-qml"):
 os.environ["PYTHONPATH"] += ";" + os.path.join(base, "python-qt5")
 ```
 
-Once done, you should be able to `import` each library within Maya. Try this now.
+  *Where `base` points to where you initially cloned the libraries.
+
+Once done, you should be able to `import` each library within Maya.
 
 ```python
 import pyblish
@@ -108,7 +124,7 @@ You also have the option of making these additions permanent. This is recommende
 **To permanently expose Pyblish**
 
 1. Find your `userSetup.py`
-2. Add the above modifications into it.
+2. Add the above `sys.path` modifications into it.
 
 If your studio have a studio-wide `userSetup.py`, this would be the ideal place to store this in order to make Pyblish accessible by everyone sharing it.
 
@@ -116,7 +132,7 @@ If your studio have a studio-wide `userSetup.py`, this would be the ideal place 
 <br>
 <br>
 
-# 3/3 - Integrating Pyblish into Maya
+# Step 3/3 - Integrating Pyblish into Maya
 
 The integration is optional but may help your users to get publishing sooner. It takes the form of two file-menu items - "Pyblish" and "Validate".
 
@@ -142,7 +158,7 @@ pyblish_maya.setup()
 And that's about it. You now have access to Pyblish on any computer across your organisation with access to this one folder.
 
 ```bash
-z:\network_location\pyblish-suite
+z:\network_location\pyblish
 ```
 
 In this guide, it's assumed that your networked location is "mapped". I.e. has an associated drive-letter, such as `Z:\` or `X:\`.
