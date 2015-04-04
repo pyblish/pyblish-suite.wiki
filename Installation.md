@@ -100,9 +100,26 @@ If your studio have a studio-wide `userSetup.py`, this would be the ideal place 
 <br>
 <br>
 
+# Test
+
+Let's make sure all is well.
+
+**In your Maya Script Editor, type this in**
+
+```python
+import pyblish_qml
+pyblish_qml.show()
+```
+
+You should be seeing the Pyblish graphical interface.
+
+<br>
+<br>
+<br>
+
 # Maya
 
-Adding Pyblish to your file menu.
+As an optional step, you may consider adding Pyblish to your file menu.
 
 1. Append the following to our `userSetup.py`
 
