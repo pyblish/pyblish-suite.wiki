@@ -18,18 +18,7 @@ This guide will show you what these hoops look like and how you can jump through
 <br>
 <br>
 
-# Step 1/3 - Installing the libraries
-
-A vanilla `pip install` is best for learning about and testing Pyblish in a closed, personal environment, as it will install it locally into the system-wide repository of Python packages.
-
-In this case however, we have two variables that differ.
-
-- We'll need to have access to Pyblish from within Maya
-- We'd like to have access to Pyblish from a network location.
-
-Thus it is recommended to pull directly from source so as to reap the benefits of bleeding-edge updates.
-
-**Cloning the libraries from a terminal**
+# Download
 
 1. Launch a terminal
 2. Type this in
@@ -39,7 +28,6 @@ $ z:
 $ cd network_location
 $ mkdir pyblish  # Or whichever parent directory you prefer
 $ cd pyblish
-$ git clone https://github.com/pyqt/python-qt5.git
 $ git clone https://github.com/pyblish/pyblish-suite.git
 $ cd pyblish-suite
 $ git submodule init
@@ -48,48 +36,28 @@ $ git submodule update
 
 > Note that `python-qt5` is a ~400mb download.
 
-### Qt Configuration
+### Dependencies
 
-`pip` globally installs a `qt.conf` file next to your Python executable. We'll need to do this manually.
-
-1. In your Python directory
-
-2. E.g. `c:\Python27`
-
-3. Create a file `qt.conf`
-
-4. With this
+If you don't already have PyQt5.4 installed for Python 2.7 on your system, this is how you get it.
 
 ```bash
-[Paths]
-Prefix = z:/network_location/pyblish/python-qt5/PyQt5
-Binaries = z:/network_location/pyblish/python-qt5/PyQt5
+$ git clone https://github.com/pyqt/python-qt5.git
+$ cd python-qt5
+$ python -c "import util;util.createqtconf()"
 ```
 
-4. Make sure to only use *forward slashes* (/) and no back slashes (\\).
-
-4. Where each path must point to the `PyQt5` subdirectory of where you cloned.
-
 <br>
 <br>
 <br>
 
-# Step 2/3 - Exposing Pyblish to Maya
+# Integration
 
-In order to make Maya aware of Pyblish, we have a number of options.
-
-1. Modify system-wide `PYTHONPATH` prior to launch
-2. Modify local `PYTHONPATH` prior to launch (batch files, bootstrappers, etc.)
-3. Append to `sys.path` from within the application
-
-(1) might not be feasable for you and (2) requires your users to either manually modify `PYTHONPATH` themselves before running Maya, or that they have access to a script that does it for them.
-
-(3) on the other hand works in any environment as it only ever affects one particular running instance of an application.
+This next part shows you how to integrate Pyblish with your host.
 
 **Append the repositories to your `sys.path`**
 
 1. Launch the Maya Script Editor
-2. Run this*
+2. Run this
   
 ```python
 import os
@@ -132,11 +100,9 @@ If your studio have a studio-wide `userSetup.py`, this would be the ideal place 
 <br>
 <br>
 
-# Step 3/3 - Integrating Pyblish into Maya
+# Maya
 
-The integration is optional but may help your users to get publishing sooner. It takes the form of two file-menu items - "Pyblish" and "Validate".
-
-**To add the file-menu item**
+Adding Pyblish to your file menu.
 
 1. Append the following to our `userSetup.py`
 
@@ -144,8 +110,7 @@ The integration is optional but may help your users to get publishing sooner. It
 import pyblish_maya
 pyblish_maya.setup()
 ```
-2. Next time you run Maya, you should be seeing a `Publish` and `Validate` menu item in your File-menu.
-3. Click the option-box next to the `Publish` menu-item to make sure everything is working. You should be seeing a blank GUI, with a few plug-ins to the right.
+2. Next time you run Maya, you should be seeing a `Publish` menu item in your File-menu.
 
   ![image](https://cloud.githubusercontent.com/assets/2152766/6020724/4122c976-aba7-11e4-9513-58b0f40f9fc5.png)
 
