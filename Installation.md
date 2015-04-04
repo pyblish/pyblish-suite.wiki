@@ -107,8 +107,8 @@ Let's make sure all is well.
 **In your Maya Script Editor, type this in**
 
 ```python
-import pyblish_qml
-pyblish_qml.show()
+import pyblish_maya
+pyblish_maya.show()
 ```
 
 You should be seeing the Pyblish graphical interface.
