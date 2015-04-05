@@ -1,3 +1,11 @@
+To install PyQt5 on your system you will need.
+
+1. [Python](https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi)
+
+<br>
+<br>
+<br>
+
 [[https://cloud.githubusercontent.com/assets/2152766/6023668/f504a28c-abbd-11e4-82a9-21535f998a37.png|width=130px]]
 
 # Overview
