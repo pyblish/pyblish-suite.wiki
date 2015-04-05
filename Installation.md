@@ -1,4 +1,4 @@
-To install PyQt5 on your system you will need.
+To install Pyblish Suite on your system you will need.
 
 1. [Python](https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi)
 
