@@ -1,3 +1,5 @@
+> Note that Pyblish is still in early beta and the most up-to-date information about use and installation can be found in [the chat](https://gitter.im/pyblish/pyblish)
+
 To install Pyblish Suite on your system you will need.
 
 1. [Python](https://www.python.org/ftp/python/2.7.9/python-2.7.9.amd64.msi)
